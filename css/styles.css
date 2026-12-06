@@ -25,6 +25,7 @@
   --space-6: 7rem;
 
   --max: 68rem;
+  --header-h: 3.65rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -36,6 +37,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
 }
 
 body {
@@ -80,7 +82,6 @@ a:hover {
   color: var(--sea);
 }
 
-.site-header,
 .hero,
 .section,
 .site-footer {
@@ -89,13 +90,21 @@ a:hover {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 1.25rem 1.5rem 0;
+  width: 100%;
+  min-height: var(--header-h);
+  margin: 0;
+  padding: 0.85rem max(1.5rem, calc((100% - var(--max)) / 2 + 1.5rem));
+  background: rgba(238, 243, 246, 0.9);
+  backdrop-filter: saturate(1.15) blur(14px);
+  -webkit-backdrop-filter: saturate(1.15) blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
 .brand-mark {
@@ -136,13 +145,18 @@ a:hover {
   cursor: pointer;
 }
 
-/* —— Hero: name full-width first, then copy + smaller portrait (no overlap) —— */
+/* —— Hero: name + copy left, portrait right sharing the name top edge —— */
 .hero {
-  min-height: calc(100svh - 4rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(1.25rem, 3vh, 2rem);
+  min-height: calc(100svh - var(--header-h));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name visual"
+    "copy visual";
+  column-gap: clamp(1.75rem, 4vw, 3.5rem);
+  row-gap: clamp(1rem, 2.5vh, 1.5rem);
+  align-items: start;
+  align-content: center;
   max-width: var(--max);
   margin: 0 auto;
   padding: clamp(2rem, 6vh, 4rem) 1.5rem clamp(2.5rem, 7vh, 4.5rem);
@@ -157,7 +171,8 @@ a:hover {
 }
 
 .hero-name {
-  margin: 0 0 0.35rem;
+  grid-area: name;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 750;
   font-size: clamp(2.6rem, 7vw, 4.75rem);
@@ -169,14 +184,8 @@ a:hover {
   z-index: 1;
 }
 
-.hero-lower {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: end;
-}
-
 .hero-copy {
+  grid-area: copy;
   min-width: 0;
 }
 
@@ -239,6 +248,7 @@ a:hover {
 }
 
 .hero-visual {
+  grid-area: visual;
   width: 11.5rem;
   flex-shrink: 0;
   aspect-ratio: 1 / 1.08;
@@ -246,6 +256,7 @@ a:hover {
   background: var(--portrait-bg);
   position: relative;
   overflow: hidden;
+  margin-top: 0.15rem; /* optical align with Syne display cap height */
 }
 
 .hero-portrait {
@@ -491,22 +502,18 @@ a:hover {
   .hero {
     min-height: auto;
     padding-top: 1.5rem;
-    gap: 1.75rem;
-  }
-
-  .hero-name {
-    margin-bottom: 0.15rem;
-  }
-
-  .hero-lower {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-areas:
+      "name"
+      "visual"
+      "copy";
+    row-gap: 1.35rem;
   }
 
   .hero-visual {
-    order: -1;
     width: min(9.5rem, 38vw);
     max-height: 11.25rem;
+    margin-top: 0;
   }
 
   .role {
@@ -523,22 +530,20 @@ a:hover {
   .nav-links {
     display: none;
     position: absolute;
-    right: 1.5rem;
-    top: 3.4rem;
+    right: max(1.5rem, calc((100% - var(--max)) / 2 + 1.5rem));
+    top: calc(100% + 0.35rem);
     flex-direction: column;
     gap: 0.75rem;
     padding: 1rem 1.15rem;
-    background: rgba(243, 246, 248, 0.96);
+    background: rgba(238, 243, 246, 0.97);
+    backdrop-filter: saturate(1.1) blur(12px);
+    -webkit-backdrop-filter: saturate(1.1) blur(12px);
     border: 1px solid var(--line);
-    z-index: 5;
+    z-index: 35;
   }
 
   .nav-links.is-open {
     display: flex;
-  }
-
-  .site-header {
-    position: relative;
   }
 }
 
