@@ -85,6 +85,13 @@ export const publications = {
       pdfUrl: "https://arxiv.org/pdf/2609.10778",
     },
     {
+      authors: "J. Wei, A. Uppal, C. Nganjimi, H. Warr, Y. Ibrahim, Q. Gu, H. Yuan, N. M. Rahman, N. Jones, A. S. Walker, D. W. Eyre",
+      title: "No evidence of difference in mortality with amoxicillin versus co-amoxiclav for hospital treatment of community-acquired pneumonia",
+      venue: "Journal of Infection 88 (6), 2024",
+      year: 2024,
+      url: "https://doi.org/10.1016/j.jinf.2024.106161",
+    },
+    {
       authors: "Y. Ibrahim, H. Warr, K. Kamnitsas",
       title: "Semi-Supervised Learning for Deep Causal Generative Models",
       venue: "MICCAI, 2024",
