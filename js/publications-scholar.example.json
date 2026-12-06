@@ -1,0 +1,13 @@
+{
+  "lastUpdated": "YYYY-MM-DD",
+  "note": "Copy this file to publications-scholar.json after updating from Google Scholar (user w0wB2AIAAAAJ). The site prefers that snapshot over the CV seed.",
+  "firstAuthor": [
+    {
+      "authors": "H. Warr, …",
+      "title": "Example title",
+      "venue": "Venue / workshop",
+      "year": 2026
+    }
+  ],
+  "coAuthor": []
+}
