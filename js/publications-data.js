@@ -24,7 +24,7 @@ export const GOOGLE_SCHOLAR_PROFILE_URL =
  * To refresh without scraping: export/update this JSON from Scholar manually,
  * then the loader prefers it over the CV seed.
  */
-export const SCHOLAR_SNAPSHOT_URL = "/js/publications-scholar.json";
+export const SCHOLAR_SNAPSHOT_URL = "js/publications-scholar.json";
 
 export const publicationsSource = {
   kind: "cv-seed",

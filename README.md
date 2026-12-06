@@ -21,4 +21,4 @@ Open http://127.0.0.1:5173
 
 ## Portrait
 
-Hero uses `/assets/hermione-portrait.jpg` (copied from the project store media upload).
+Hero uses `assets/hermione-portrait.jpg` (relative path so GitHub Pages works under `/personal-website/`).

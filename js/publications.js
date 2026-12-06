@@ -8,7 +8,7 @@
  * Google Scholar has no public credential-free API. Automated HTML fetch returns
  * 403, and browser requests are blocked by CORS. Do not scrape Scholar from the
  * client. To refresh: update the CV seed or drop a snapshot at
- * `/js/publications-scholar.json` (see that file’s schema comment / README).
+ * `js/publications-scholar.json` (see that file’s schema comment / README).
  */
 import {
   publications as seedPublications,
