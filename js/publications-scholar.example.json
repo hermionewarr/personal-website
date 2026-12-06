@@ -6,7 +6,9 @@
       "authors": "H. Warr, …",
       "title": "Example title",
       "venue": "Venue / workshop",
-      "year": 2026
+      "year": 2026,
+      "arxivId": "0000.00000",
+      "pdfUrl": "https://arxiv.org/pdf/0000.00000"
     }
   ],
   "coAuthor": []

@@ -68,9 +68,6 @@ export async function loadPublications() {
         profileUrl: GOOGLE_SCHOLAR_PROFILE_URL,
         scholarUserId: GOOGLE_SCHOLAR_USER_ID,
         lastUpdated: snapshot.lastUpdated ?? null,
-        note:
-          snapshot.note ??
-          "Loaded from a local Scholar snapshot JSON. Open the Google Scholar profile for the live list.",
       },
       publications: {
         firstAuthor: snapshot.firstAuthor ?? [],
@@ -95,8 +92,14 @@ export async function loadPublications() {
 export function renderPublicationItem(pub) {
   const li = document.createElement("li");
   li.className = "pub-item";
+
+  const href = pub.pdfUrl || pub.url || null;
+  const titleHtml = href
+    ? `<a class="pub-title-link" href="${escapeHtml(href)}" rel="noopener noreferrer" target="_blank">${escapeHtml(pub.title)}</a>`
+    : escapeHtml(pub.title);
+
   li.innerHTML = `
-    <p class="pub-title">${escapeHtml(pub.title)}</p>
+    <p class="pub-title">${titleHtml}</p>
     <p class="pub-meta">${escapeHtml(pub.authors)}</p>
     <p class="pub-venue">${escapeHtml(pub.venue)}</p>
   `;

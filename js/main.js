@@ -45,7 +45,6 @@ function initNav() {
 async function initPublications() {
   const firstList = document.querySelector("#pubs-first");
   const coList = document.querySelector("#pubs-co");
-  const sourceNote = document.querySelector("#pubs-source");
   const scholarLink = document.querySelector("#scholar-profile-link");
   if (!firstList || !coList) return;
 
@@ -57,13 +56,6 @@ async function initPublications() {
   if (scholarLink && source.profileUrl) {
     scholarLink.href = source.profileUrl;
     scholarLink.hidden = false;
-  }
-
-  if (sourceNote) {
-    sourceNote.textContent =
-      source.kind === "cv-seed"
-        ? "Listed from CV selected publications. Live Scholar fetch is unavailable (no public API); refresh via a JSON snapshot or by editing the data module."
-        : source.note;
   }
 }
 
