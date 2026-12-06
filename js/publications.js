@@ -89,11 +89,35 @@ export async function loadPublications() {
   };
 }
 
+/**
+ * Prefer the arXiv abstract page when an id (or arXiv PDF URL) is present.
+ * Fall back to a public abstract / venue URL (e.g. ESTRO).
+ * @param {object} pub
+ * @returns {string | null}
+ */
+export function publicationTitleHref(pub) {
+  if (!pub || typeof pub !== "object") return null;
+
+  if (pub.arxivId) {
+    return `https://arxiv.org/abs/${String(pub.arxivId).replace(/^arxiv:/i, "")}`;
+  }
+
+  const pdf = typeof pub.pdfUrl === "string" ? pub.pdfUrl : "";
+  const pdfMatch = pdf.match(/arxiv\.org\/pdf\/([^/?#]+)/i);
+  if (pdfMatch) {
+    return `https://arxiv.org/abs/${pdfMatch[1].replace(/\.pdf$/i, "")}`;
+  }
+
+  if (typeof pub.url === "string" && pub.url) return pub.url;
+  if (pdf) return pdf;
+  return null;
+}
+
 export function renderPublicationItem(pub) {
   const li = document.createElement("li");
   li.className = "pub-item";
 
-  const href = pub.pdfUrl || pub.url || null;
+  const href = publicationTitleHref(pub);
   const titleHtml = href
     ? `<a class="pub-title-link" href="${escapeHtml(href)}" rel="noopener noreferrer" target="_blank">${escapeHtml(pub.title)}</a>`
     : escapeHtml(pub.title);
