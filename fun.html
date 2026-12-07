@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fun stuff — Hermione Warr</title>
+    <meta
+      name="description"
+      content="Side projects by Hermione Warr, including an interactive atlas of philosophy."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand-mark" href="index.html#top">Hermione Warr</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <ul class="nav-links" id="site-nav">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="fun.html" aria-current="page">Fun</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li>
+          <a href="assets/Hermione-Warr-CV.pdf" rel="noopener noreferrer" target="_blank">CV</a>
+        </li>
+      </ul>
+    </header>
+
+    <main id="top">
+      <section class="section" id="fun" data-reveal>
+        <p class="section-kicker">Fun stuff</p>
+        <h1 class="section-title">Things made for the pleasure of making them</h1>
+        <p class="section-lede">
+          Projects outside the research. Maps, experiments, and other small sites.
+        </p>
+        <ul class="project-list">
+          <li>
+            <a
+              class="project-card"
+              href="https://hermionewarr.github.io/philosophy-atlas/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <p class="project-kicker">Interactive map</p>
+              <h3>Philosophy Atlas</h3>
+              <p>
+                A connected map of philosophers, schools, and lines of influence, from the ancient world through analytic, continental, and eastern traditions. Zoom in to open a life, or follow an arrow to who shaped whom.
+              </p>
+              <span class="project-go">Open the atlas</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year"></span> Hermione Warr</p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+    </script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

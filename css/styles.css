@@ -131,7 +131,8 @@ a:hover {
   font-weight: 500;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
   color: var(--sea-deep);
 }
 
@@ -487,6 +488,59 @@ a:hover {
   min-width: 5.5rem;
   color: var(--muted);
   font-weight: 500;
+}
+
+.project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.project-card {
+  display: block;
+  padding: 1.35rem 1.4rem 1.4rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.45);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.project-card:hover {
+  border-color: var(--sea);
+  background: rgba(255, 255, 255, 0.72);
+  color: inherit;
+}
+
+.project-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.project-card h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.project-card p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+.project-go {
+  display: inline-block;
+  margin-top: 0.95rem;
+  font-weight: 600;
+  color: var(--sea-deep);
 }
 
 .site-footer {
