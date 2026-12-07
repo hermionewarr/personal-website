@@ -499,7 +499,10 @@ a:hover {
 }
 
 .project-card {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
   padding: 1.35rem 1.4rem 1.4rem;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.45);
@@ -508,28 +511,21 @@ a:hover {
   transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
 }
 
+.project-copy {
+  min-width: 0;
+}
+
 a.project-card:hover {
   border-color: var(--sea);
   background: rgba(255, 255, 255, 0.72);
   color: inherit;
 }
 
-.project-head {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 0.7rem;
-}
-
 .project-mark {
-  width: 44px;
-  height: 44px;
+  width: 2.2cm;
+  height: 2.2cm;
   flex: none;
   display: block;
-}
-
-.project-head .project-kicker {
-  margin-bottom: 0.15rem;
 }
 
 .project-kicker {
@@ -539,10 +535,6 @@ a.project-card:hover {
   text-transform: uppercase;
   color: var(--brass);
   font-weight: 600;
-}
-
-.project-head h3 {
-  margin: 0;
 }
 
 .project-card h3 {
